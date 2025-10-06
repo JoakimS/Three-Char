@@ -1,33 +1,42 @@
 #include <stdio.h>
-#define max 6
+#include <string.h>
+// three ways of copying the string in C
 
-void myprint(int graph[max][max], int num){
-  for(int i = 0;i<num;i++){
-    for(int j=0;j<num;j++){
-      printf("%d",graph[i][j]);
-    }
-    printf("\n");
-  }
-
+void one(char a[],char b[]){
+  strcat(a,b);
+  printf("%s1\n",a);
 }
-
-
-
-
+void two(char a[],char b[]){
+  int i=0;
+  while(a[i]!='\0'){
+    i++;
+  }
+  int j=0;
+  while(b[j]!='\0'){
+    a[i]=b[j];
+    i++;
+    j++;
+  }
+  a[i]='\0';
+  printf("%s2\n",a);
+  }
+void three(char *a,char *b){
+  char *c=a;
+  while(*a){
+    a++;
+  }
+  while(*b!='\0'){
+    *a++=*b++;
+  }
+  *a='\0';
+  printf("%s3",c);
+}
 int main(){
-  int num=6;
-  
-            int graph[max][max] = {
-	      {0, 1, 0, 0,2, 3},  // edges from vertex 0 to 1 and 4
-	      {1, 0, 4, 0,1, 0},  // edges from vertex 1 to 0 and 2
-	      {0, 1, 5, 1,9, 0},  // edges from vertex 2 to 1 and 3
-	      {0, 0, 7, 0,7, 1},  // edges from vertex 3 to 2 and 4
-	      {9, 0,6, 1,8, 0}   // edges from vertex 4 to 0 and 3
-	     
-	    };
-
-
-	      myprint(graph,num);
-	      
+  char a[20]="hello";
+  char b[]="world";
+  one(a,b);
+  two(a,b);
+  three(a,b);
   return 0;
 }
+
